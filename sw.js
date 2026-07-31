@@ -1,11 +1,9 @@
 /* Cache-first service worker so the console keeps working with no signal
-   inside the houses. Bump CACHE when you change any asset. */
+   inside the houses. Bump CACHE when you change any file. */
 const CACHE = 'et-console-v1';
 const ASSETS = [
-  './', './index.html', './manifest.webmanifest', './assets/icon.svg',
-  './assets/css/app.css',
-  './assets/js/data.js', './assets/js/physics.js', './assets/js/i18n.js',
-  './assets/js/charts.js', './assets/js/app.js'
+  './', './index.html', './app.css', './icon.svg', './manifest.webmanifest',
+  './data.js', './physics.js', './i18n.js', './charts.js', './app.js'
 ];
 
 self.addEventListener('install', e => {
