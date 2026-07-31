@@ -1,4 +1,14 @@
-.DS_Store
-Thumbs.db
-node_modules/
-*.log
+{
+  "name": "Effective Temperature Console",
+  "short_name": "ET Console",
+  "description": "Effective temperature for broiler houses — Bjerg et al. (2017) x Ross 308 targets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#E9EDEC",
+  "theme_color": "#0F3B3F",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
