@@ -2,57 +2,53 @@
 
 A browser tool that resolves dry-bulb temperature, relative humidity and air speed into a single **effective temperature (ET)** for broiler houses, and compares it against the Ross 308 target for the flock's age.
 
-Built from the `effective_temperature_final` workbook. No build step, no dependencies, no backend.
-
-**Every file sits at the repository root — there are no subfolders.** That is deliberate: folder structure is the one thing that reliably breaks on upload, so this layout removes the risk.
+Built from the `effective_temperature_final` workbook. No build step, no dependencies, no backend — static files only.
 
 ---
 
-## Upload to GitHub
+## Deploy on GitHub Pages
 
-1. Open your repository → **Add file → Upload files**.
-2. Select **all** the files below and drop them in. They must land at the root, next to each other.
-3. Commit.
-4. **Settings → Pages** → Source: `Deploy from a branch`, Branch: `main`, Folder: `/ (root)`.
-5. Wait about a minute, then open `https://<username>.github.io/<repo>/`.
+1. Create a new repository (public, no README — this repo has one).
+2. Upload every file and folder here, keeping the structure intact.
+3. **Settings → Pages → Build and deployment**
+   - Source: `Deploy from a branch`
+   - Branch: `main`, folder: `/ (root)`
+4. Save. The site appears at `https://<username>.github.io/<repo>/` within a minute or two.
 
-If a repository already has a broken copy, delete the old files first so nothing stale is left behind.
+From the command line instead:
 
-### If the page appears as plain black text with no styling
+```bash
+git init
+git add .
+git commit -m "Effective temperature console"
+git branch -M main
+git remote add origin https://github.com/<username>/<repo>.git
+git push -u origin main
+```
 
-That means `index.html` loaded but the CSS and JS did not. Open one of them directly in the browser, for example `https://<username>.github.io/<repo>/app.css`. A 404 confirms the file is missing or its name differs. Check for:
+### Other hosts
 
-- a file left inside a folder instead of at the root
-- a capital letter — `App.css` and `app.css` are different files on GitHub Pages
-- a `.js` file that was skipped during upload
-
-`standalone.html` is the fallback: it contains the CSS and JavaScript inside the single file, so it cannot break this way. Rename it to `index.html`, upload it alone, and the site works.
-
-### Windows hides `.nojekyll` and `.gitignore`
-
-Both start with a dot, so File Explorer will not show them unless hidden files are turned on. The site works without them; `.nojekyll` only tells GitHub Pages to serve the files untouched.
+Drag the folder onto [Netlify Drop](https://app.netlify.com/drop) or run `npx vercel` — both serve it as-is. It also opens correctly straight from disk by double-clicking `index.html`; only the offline cache needs a real server.
 
 ---
 
 ## Files
 
 ```
-index.html               markup and page structure
-app.css                  all styling
-data.js                  Ross target table, heat-stress zone thresholds
-physics.js               wet bulb, dew point, ET and target ET
-i18n.js                  English and Arabic strings
-charts.js                SVG line chart renderer
-app.js                   state, rendering, event wiring
-icon.svg                 favicon and app icon
-manifest.webmanifest     installable-app metadata
-sw.js                    offline cache (activates over https only)
-standalone.html          the whole tool in one file — fallback
-.nojekyll                serve files untouched
-.gitignore
+index.html                 markup and page structure
+manifest.webmanifest       installable-app metadata
+sw.js                      offline cache (activates over https only)
+.nojekyll                  tells Pages to serve the files untouched
+assets/icon.svg            favicon and app icon
+assets/css/app.css         all styling
+assets/js/data.js          Ross target table, heat-stress zone thresholds
+assets/js/physics.js       wet bulb, dew point, ET and target ET
+assets/js/i18n.js          English and Arabic strings
+assets/js/charts.js        SVG line chart renderer
+assets/js/app.js           state, rendering, event wiring
 ```
 
-Scripts are plain `<script>` tags in dependency order, not ES modules — that keeps `file://` working, so `index.html` also opens correctly straight from a laptop or USB stick.
+Scripts are plain `<script>` tags in dependency order, not ES modules — that keeps `file://` working for offline field use.
 
 ---
 
@@ -108,12 +104,6 @@ Dry bulb falls by ΔT at constant dew point; RH after the pad is recovered from 
 - Interpolation between the three-day table rows is available but off by default, so output matches the workbook exactly.
 - The pad calculation assumes air reaches the birds in the state it leaves the pad. In a 105 m house that overstates the effect at the far end — read the cooling gain as a best case.
 - Above the `d` threshold (41 °C), extra air movement stops helping. The tool says so rather than quoting an air speed you cannot reach.
-
----
-
-## Editing later
-
-Change a value in `data.js` or a coefficient default in `app.js`, commit, and Pages redeploys on its own. If you have opened the site on a phone before, bump `CACHE = 'et-console-v1'` in `sw.js` at the same time — otherwise the cached copy keeps serving the old version.
 
 ---
 
